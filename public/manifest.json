@@ -1,0 +1,13 @@
+{
+  "name": "Barbearia do Mineiro",
+  "short_name": "Mineiro",
+  "description": "Sistema de gestão para barbearia",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#C5A059",
+  "icons": [
+    { "src": "/Mineiro.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/Mineiro.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

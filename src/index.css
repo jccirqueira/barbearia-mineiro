@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --color-barber-bg: #121212;
+  --color-barber-gold: #C5A059;
+  --color-barber-card: #1E1E1E;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-barber-bg);
+  color: var(--text-primary, white);
+  font-family: var(--font-sans);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.light .bg-barber-bg { background-color: #f5f5f5 !important; }
+.light .bg-barber-card { background-color: #ffffff !important; }
+.light .text-white { color: #1a1a1a !important; }
+.light .text-gray-400 { color: #666666 !important; }
+.light .text-gray-300 { color: #444444 !important; }
+.light .text-gray-500 { color: #888888 !important; }
+.light .text-gray-600 { color: #999999 !important; }
+.light .border-gray-800 { border-color: #e0e0e0 !important; }
+.light .bg-\[\#252525\] { background-color: #f0f0f0 !important; }
+.light .bg-\[\#121212\] { background-color: #f0f0f0 !important; }
+.light .bg-\[\#1a1a1a\] { background-color: #e8e8e8 !important; }
+.light .bg-\[\#2a2a2a\] { background-color: #e0e0e0 !important; }
+.light .bg-\[\#191919\] { background-color: #f5f5f5 !important; }
+.light .hover\:bg-\[\#252525\]:hover { background-color: #e8e8e8 !important; }
+.light .hover\:bg-gray-800:hover { background-color: #e0e0e0 !important; }
+.light .shadow-gold\/20 { box-shadow: none !important; }
+.light select, .light input { color: #1a1a1a !important; background-color: #f0f0f0 !important; }
+.light option { color: #1a1a1a; background: white; }
+
+/* Custom Scrollbar for Webkit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-barber-gold);
+}
+
+/* Invert Calendar/Time Picker Icons for Dark Mode */
+::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+/* Custom Utilities if needed */
+.text-gold {
+  color: var(--color-barber-gold);
+}
+
+.bg-gold {
+  background-color: var(--color-barber-gold);
+}
+
+
+.bg-card {
+  background-color: var(--color-barber-card);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+    border-color: #ef4444;
+    background-color: #2A2A2A;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+  }
+
+  50% {
+    opacity: 0.7;
+    border-color: transparent;
+    background-color: #121212;
+    box-shadow: none;
+  }
+}
+
+.animate-blink {
+  animation: blink 1s infinite;
+}

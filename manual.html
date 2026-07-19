@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual — Barbearia do Mineiro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #0d0d0d;
+      color: #e5e5e5;
+      line-height: 1.6;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+      border-bottom: 2px solid #C5A059;
+      padding: 60px 24px 50px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 2.4rem; font-weight: 800; color: #C5A059; letter-spacing: 2px; }
+    .hero p { color: #999; margin-top: 8px; font-size: 1.05rem; max-width: 560px; margin-left: auto; margin-right: auto; }
+    .hero .version { display: inline-block; margin-top: 14px; padding: 4px 18px; border-radius: 20px; background: #C5A05920; color: #C5A059; font-size: .8rem; font-weight: 600; border: 1px solid #C5A05940; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 40px 24px 80px; }
+    .section-title { font-size: 1.6rem; font-weight: 700; color: #C5A059; margin-bottom: 28px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #222; padding-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; margin-bottom: 50px; }
+    .card {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 14px;
+      padding: 24px;
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: #C5A05955; transform: translateY(-2px); }
+    .card .icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+    .card h3 { font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .card .badge { display: inline-block; font-size: .7rem; font-weight: 600; padding: 2px 10px; border-radius: 10px; margin-bottom: 10px; }
+    .badge-feature { background: #C5A05920; color: #C5A059; border: 1px solid #C5A05940; }
+    .badge-page { background: #2563eb20; color: #60a5fa; border: 1px solid #2563eb40; }
+    .card p { color: #aaa; font-size: .93rem; margin-bottom: 10px; }
+    .card ul { list-style: none; padding: 0; margin: 8px 0 0; }
+    .card ul li { position: relative; padding-left: 18px; margin-bottom: 4px; color: #999; font-size: .86rem; }
+    .card ul li::before { content: "▸"; position: absolute; left: 0; color: #C5A059; }
+    .toc { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 14px; padding: 28px 32px; margin-bottom: 40px; }
+    .toc h2 { font-size: 1.2rem; font-weight: 700; color: #C5A059; margin-bottom: 16px; }
+    .toc ol { columns: 2 240px; list-style: none; counter-reset: toc; }
+    .toc ol li { counter-increment: toc; margin-bottom: 6px; }
+    .toc ol li a { color: #bbb; text-decoration: none; font-size: .9rem; display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 6px; transition: background .15s; }
+    .toc ol li a:hover { background: #2a2a2a; color: #C5A059; }
+    .toc ol li a::before { content: counter(toc, decimal-leading-zero); color: #555; font-size: .8rem; font-weight: 600; width: 24px; }
+    .detail { margin-bottom: 60px; }
+    .detail h2 { font-size: 1.5rem; font-weight: 700; color: #fff; margin-bottom: 4px; display: flex; align-items: center; gap: 12px; }
+    .detail .subtitle { color: #666; font-size: .9rem; margin-bottom: 20px; border-left: 3px solid #C5A059; padding-left: 14px; }
+    .detail .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .detail .steps div { background: #1a1a1a; border-radius: 10px; padding: 18px; border: 1px solid #252525; }
+    .detail .steps h4 { font-size: .95rem; font-weight: 600; color: #C5A059; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .detail .steps p, .detail .steps li { color: #999; font-size: .88rem; }
+    .detail .steps ul { list-style: none; padding: 0; margin-top: 4px; }
+    .detail .steps ul li { padding-left: 14px; position: relative; margin-bottom: 2px; }
+    .detail .steps ul li::before { content: "•"; position: absolute; left: 0; color: #C5A059; }
+    @media (max-width: 700px) {
+      .hero h1 { font-size: 1.6rem; }
+      .grid { grid-template-columns: 1fr; }
+      .toc ol { columns: 1; }
+      .detail .steps { grid-template-columns: 1fr; }
+    }
+    footer { text-align: center; padding: 30px 24px; color: #444; font-size: .85rem; border-top: 1px solid #1a1a1a; }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>💈 BARBEARIA DO MINEIRO</h1>
+  <p>Sistema de Gestão Profissional — Manual completo de funcionalidades</p>
+  <span class="version">v1.0.0</span>
+</div>
+
+<div class="container">
+
+  <!-- Sumário -->
+  <div class="toc">
+    <h2>📑 Sumário</h2>
+    <ol>
+      <li><a href="#dashboard">📊 Dashboard</a></li>
+      <li><a href="#agendamentos">📅 Agendamentos</a></li>
+      <li><a href="#servicos">✂️ Serviços &amp; Preços</a></li>
+      <li><a href="#financeiro">💰 Financeiro</a></li>
+      <li><a href="#clientes">👥 Clientes</a></li>
+      <li><a href="#compromissos">🔒 Compromissos Particulares</a></li>
+      <li><a href="#indisponibilidade">⏰ Indisponibilidade</a></li>
+      <li><a href="#tv">📺 Painel TV</a></li>
+      <li><a href="#chat">🤖 Chat Virtual</a></li>
+      <li><a href="#login">🔐 Autenticação</a></li>
+      <li><a href="#tema">🌓 Modo Claro/Escuro</a></li>
+      <li><a href="#pwa">📱 Aplicativo Instalável (PWA)</a></li>
+      <li><a href="#csv">📄 Exportar Relatórios</a></li>
+      <li><a href="#editar-agenda">✏️ Editar Agendamentos</a></li>
+      <li><a href="#reset">🔑 Reset de Senha</a></li>
+      <li><a href="#som">🔔 Notificação Sonora na TV</a></li>
+    </ol>
+  </div>
+
+  <!-- Cards -->
+  <h2 class="section-title">⚡ Funcionalidades em Resumo</h2>
+  <div class="grid">
+
+    <div class="card">
+      <span class="icon">📊</span>
+      <span class="badge badge-page">Página</span>
+      <h3>Dashboard</h3>
+      <p>Visão geral do dia: faturamento, agendamentos, novos clientes e gráfico de movimento por hora.</p>
+      <ul><li>Faturamento do dia (somente entradas)</li><li>Agendamentos de hoje</li><li>Novos clientes nos últimos 30 dias</li><li>Gráfico de ocupação por hora</li><li>Lista dos próximos clientes</li></ul>
+    </div>
+
+    <div class="card">
+      <span class="icon">📅</span>
+      <span class="badge badge-page">Página</span>
+      <h3>Agendamentos</h3>
+      <p>Gerencie todos os agendamentos da barbearia. Filtre por status, confirme, conclua ou cancele.</p>
+      <ul><li>Filtros: Todos, Pendente, Confirmado, Concluído</li><li>Botão <strong>CHAMAR</strong> envia cliente para a TV</li><li>Confirmar, Concluir e Cancelar com um clique</li><li>Editar data/hora/serviço/barbeiro</li><li>Bloqueio automático de horários ocupados</li></ul>
+    </div>
+
+    <div class="card">
+      <span class="icon">✂️</span>
+      <span class="badge badge-page">Página</span>
+      <h3>Serviços</h3>
+      <p>Catálogo completo de serviços com preços, duração e categoria.</p>
+      <ul><li>Lista em grid com nome, preço, duração e categoria</li><li>Criar novo serviço</li><li>Editar serviço existente</li><li>Excluir serviço (com confirmação)</li></ul>
+    </div>
+
+    <div class="card">
+      <span class="icon">💰</span>
+      <span class="badge badge-page">Página</span>
+      <h3>Financeiro</h3>
+      <p>Controle de entradas e saídas com resumo de receitas, despesas e lucro líquido.</p>
+      <ul><li>Resumo: Receita, Despesa, Lucro e Margem</li><li>Registrar nova receita ou despesa</li><li>Editar e excluir transações</li><li>Filtrar por período (data início e fim)</li><li>Exportar relatório CSV para Excel</li></ul>
+    </div>
+
+    <div class="card">
+      <span class="icon">👥</span>
+      <span class="badge badge-page">Página</span>
+      <h3>Clientes</h3>
+      <p>Cadastro e histórico completo de cada cliente.</p>
+      <ul><li>Lista com busca por nome ou telefone</li><li>Avatar com inicial do nome</li><li>Pontos de fidelidade e última visita</li><li>Expandir para ver histórico de agendamentos</li><li>Cadastrar novo cliente</li></ul>
+    </div>
+
+    <div class="card">
+      <span class="icon">🔒</span>
+      <span class="badge badge-page">Página</span>
+      <h3>Compromissos</h3>
+      <p>Agende seus compromissos pessoais (médico, banco, etc.).</p>
+      <ul><li>Tipos: Pessoal, Médico, Banco, Outros</li><li>Cores diferentes para cada tipo</li><li>Notificar na TV e/ou WhatsApp</li><li>Editar e excluir compromissos</li></ul>
+    </div>
+
+    <div class="card">
+      <span class="icon">⏰</span>
+      <span class="badge badge-page">Página</span>
+      <h3>Indisponibilidade</h3>
+      <p>Marque períodos em que você não atende (almoço, folga, etc.).</p>
+      <ul><li>Registrar data, hora início e fim</li><li>Motivo opcional (ex: "Almoço", "Folga")</li><li>Lista ordenada por data</li><li>Excluir período quando necessário</li><li>Bloqueia agendamentos automaticamente</li></ul>
+    </div>
+
+    <div class="card">
+      <span class="icon">📺</span>
+      <span class="badge badge-page">Página</span>
+      <h3>Painel TV</h3>
+      <p>Tela cheia para a recepção da barbearia. Mostra a fila de clientes em tempo real.</p>
+      <ul><li>Fila de clientes com status: Chamando, Em Atendimento, Aguardando</li><li>Notificações de compromissos do barbeiro</li><li>Relógio ao vivo</li><li>Mensagem promocional em destaque</li><li>Som ao chamar cliente</li></ul>
+    </div>
+
+    <div class="card">
+      <span class="icon">🤖</span>
+      <span class="badge badge-feature">Widget</span>
+      <h3>Chat Virtual</h3>
+      <p>Assistente virtual flutuante para tirar dúvidas rápidas.</p>
+      <ul><li>Pergunte sobre preços</li><li>Consulte horários disponíveis</li><li>Agende pelo chat</li><li>Interface de conversa amigável</li></ul>
+    </div>
+
+    <div class="card">
+      <span class="icon">🔐</span>
+      <span class="badge badge-feature">Sistema</span>
+      <h3>Autenticação</h3>
+      <p>Login seguro com email e senha via Supabase.</p>
+      <ul><li>Proteção de rotas (redireciona para login)</li><li>Sessão persistente (não precisa logar toda vez)</li><li>Botão "Sair" na sidebar</li></ul>
+    </div>
+
+    <div class="card">
+      <span class="icon">🌓</span>
+      <span class="badge badge-feature">Sistema</span>
+      <h3>Modo Claro/Escuro</h3>
+      <p>Alterne entre tema escuro (padrão) e claro com um clique.</p>
+      <ul><li>Botão na sidebar (antes de "Sair")</li><li>Preferência salva automaticamente</li><li>Transição suave entre temas</li></ul>
+    </div>
+
+    <div class="card">
+      <span class="icon">📱</span>
+      <span class="badge badge-feature">Sistema</span>
+      <h3>PWA — Instalável</h3>
+      <p>O sistema pode ser instalado como aplicativo no celular ou computador.</p>
+      <ul><li>Ícone na tela inicial</li><li>Tela cheia sem barra de endereço</li><li>Carregamento rápido</li><li>Funciona parcialmente offline</li></ul>
+    </div>
+
+  </div>
+
+  <!-- Detalhamento -->
+  <h2 class="section-title">📖 Detalhamento Completo</h2>
+
+  <div class="detail" id="dashboard">
+    <h2>📊 Dashboard</h2>
+    <div class="subtitle">A primeira tela que você vê ao entrar. Um resumo completo do movimento da barbearia.</div>
+    <div class="steps">
+      <div><h4>📈 Cards de Resumo</h4><p>Três cartões no topo mostram:</p><ul><li><strong>Faturamento Hoje</strong> — soma de todas as entradas financeiras registradas hoje</li><li><strong>Agendamentos Hoje</strong> — quantidade total de agendamentos para o dia de hoje</li><li><strong>Novos Clientes (30d)</strong> — quantos clientes novos se cadastraram nos últimos 30 dias</li></ul></div>
+      <div><h4>📊 Gráfico de Ocupação</h4><p>Gráfico de barras mostrando quantos agendamentos existem em cada hora do dia (08h às 18h). Útil para identificar os horários de maior movimento e planejar sua agenda.</p></div>
+      <div><h4>📋 Próximos Clientes</h4><p>Lista dos próximos 4 agendamentos do dia, ordenados por horário. Cada item mostra: nome do cliente, horário, serviço e status.</p></div>
+      <div><h4>🔄 Dados em Tempo Real</h4><p>Todos os dados são buscados diretamente do banco Supabase. Ao criar um novo agendamento ou registrar uma venda, o Dashboard reflete a mudança na próxima atualização.</p></div>
+    </div>
+  </div>
+
+  <div class="detail" id="agendamentos">
+    <h2>📅 Agendamentos</h2>
+    <div class="subtitle">Gerencie todos os horários marcados na barbearia.</div>
+    <div class="steps">
+      <div><h4>📋 Filtros de Status</h4><p>Use os botões no topo para filtrar a lista:</p><ul><li><strong>Todos</strong> — exibe todos os agendamentos</li><li><strong>Pendente</strong> — aguardando confirmação</li><li><strong>Confirmado</strong> — cliente confirmou presença</li><li><strong>Concluído</strong> — atendimento realizado</li></ul></div>
+      <div><h4>🎮 Ações por Agendamento</h4><p>Cada agendamento na lista tem botões de ação:</p><ul><li><strong>CHAMAR</strong> — envia o cliente para o Painel TV (recepção)</li><li><strong>Confirmar</strong> — muda status de pendente para confirmado</li><li><strong>Concluir</strong> — marca como concluído (ativa pontos de fidelidade)</li><li><strong>Cancelar</strong> — cancela o agendamento (X vermelho)</li><li><strong>✏️ Editar</strong> — abre modal para alterar data, hora, serviço ou barbeiro</li></ul></div>
+      <div><h4>🛡️ Prevenção de Conflitos</h4><p>Ao criar ou editar um agendamento, o sistema automaticamente:</p><ul><li>Verifica se já existe outro agendamento no mesmo horário (±1h)</li><li>Verifica se o barbeiro está disponível (não marcou indisponibilidade)</li><li>Se houver conflito, exibe um aviso e impede o agendamento</li></ul></div>
+      <div><h4>📡 Integração com TV</h4><p>Ao clicar em "CHAMAR", o nome do cliente aparece em destaque no Painel TV da recepção com efeito piscante por 20 segundos, acompanhado de um som de alerta.</p></div>
+    </div>
+  </div>
+
+  <div class="detail" id="servicos">
+    <h2>✂️ Serviços &amp; Preços</h2>
+    <div class="subtitle">Catálogo completo de todos os serviços oferecidos pela barbearia.</div>
+    <div class="steps">
+      <div><h4>📇 Visualização em Grid</h4><p>Cada serviço é exibido em um cartão com: nome, categoria (Cabelo, Barba, Combo, Face), duração em minutos e preço. Ao passar o mouse, o cartão ganha um destaque.</p></div>
+      <div><h4>➕ Criar Serviço</h4><p>Clique em "Novo Serviço" para abrir o modal. Preencha: nome, preço, duração e categoria. O serviço é salvo diretamente no banco de dados.</p></div>
+      <div><h4>✏️ Editar Serviço</h4><p>Clique em "Editar" no cartão do serviço. O modal abre preenchido com os dados atuais. Altere o que precisar e salve.</p></div>
+      <div><h4>🗑️ Excluir Serviço</h4><p>Clique em "Excluir". Uma confirmação será exibida. Se confirmar, o serviço é removido permanentemente.</p></div>
+    </div>
+  </div>
+
+  <div class="detail" id="financeiro">
+    <h2>💰 Financeiro</h2>
+    <div class="subtitle">Controle financeiro completo: entradas, saídas e lucro.</div>
+    <div class="steps">
+      <div><h4>📊 Cards de Resumo</h4><p>Três cartões mostram: Receita total (entradas), Despesas totais (saídas) e Lucro Líquido (receita - despesa). O lucro também exibe a margem percentual.</p></div>
+      <div><h4>➕ Nova Transação</h4><p>Use "Nova Receita" (verde) ou "Nova Despesa" (vermelho) para registrar. Informe: descrição, valor, data e categoria. O resumo é atualizado automaticamente.</p></div>
+      <div><h4>✏️ Editar / 🗑️ Excluir</h4><p>Na tabela de lançamentos, use os ícones de lápis (editar) ou lixeira (excluir) ao lado de cada transação. Editar abre o modal preenchido.</p></div>
+      <div><h4>📅 Filtro por Período</h4><p>Use os campos de data no topo para filtrar as transações por período. O resumo (receita/despesa/lucro) é recalculado automaticamente para o período selecionado.</p></div>
+      <div><h4>📄 Exportar CSV</h4><p>Clique em "Exportar CSV" para baixar um arquivo compatível com Excel. O CSV inclui apenas o período filtrado. Colunas: Descrição, Categoria, Data, Valor, Tipo.</p></div>
+    </div>
+  </div>
+
+  <div class="detail" id="clientes">
+    <h2>👥 Clientes</h2>
+    <div class="subtitle">Gestão completa de clientes com histórico e fidelidade.</div>
+    <div class="steps">
+      <div><h4>🔍 Busca Rápida</h4><p>Campo de busca no topo para filtrar clientes por nome ou telefone. A lista é filtrada em tempo real conforme você digita.</p></div>
+      <div><h4>📇 Lista com Informações</h4><p>Cada cliente mostra: avatar com a inicial do nome, telefone formatado, pontos de fidelidade e data da última visita.</p></div>
+      <div><h4>📜 Histórico de Agendamentos</h4><p>Clique em um cliente para expandir e ver todo o histórico de agendamentos: data, hora, serviço, valor e status de cada atendimento.</p></div>
+      <div><h4>➕ Novo Cliente</h4><p>Clique em "Novo Cliente" para cadastrar. Informe nome e WhatsApp. O sistema verifica duplicidade por telefone automaticamente.</p></div>
+    </div>
+  </div>
+
+  <div class="detail" id="compromissos">
+    <h2>🔒 Compromissos Particulares</h2>
+    <div class="subtitle">Agende seus compromissos pessoais sem misturar com os agendamentos da barbearia.</div>
+    <div class="steps">
+      <div><h4>📋 Tipos de Compromisso</h4><p>Escolha entre: Pessoal (verde), Médico (vermelho), Banco (azul) ou Outros. Cada tipo tem uma cor diferente para fácil identificação.</p></div>
+      <div><h4>📢 Notificações</h4><p>Ao criar ou editar, você pode ativar: "Mostrar aviso na TV" (exibe no Painel TV) e "Receber lembrete no WhatsApp" (simulado, preparado para integração futura).</p></div>
+      <div><h4>✏️📝 CRUD Completo</h4><p>Crie, edite (clique no lápis) e exclua (clique na lixeira) compromissos. O formulário de edição já vem preenchido com os dados atuais.</p></div>
+    </div>
+  </div>
+
+  <div class="detail" id="indisponibilidade">
+    <h2>⏰ Indisponibilidade</h2>
+    <div class="subtitle">Marque períodos em que você não estará disponível para atender.</div>
+    <div class="steps">
+      <div><h4>➕ Registrar Período</h4><p>Clique em "Novo Período". Preencha: data, horário de início, horário de fim e motivo (opcional, ex: "Almoço", "Folga", "Médico").</p></div>
+      <div><h4>📋 Lista de Períodos</h4><p>Todos os períodos são exibidos em ordem de data, com formato legível (ex: "18/07/26 • 12:00 às 13:00") e o motivo ao lado.</p></div>
+      <div><h4>🛡️ Bloqueio Automático</h4><p>Ao criar um novo agendamento, o sistema verifica se o horário solicitado coincide com algum período de indisponibilidade. Se sim, exibe um aviso com o motivo e impede o agendamento.</p></div>
+      <div><h4>🗑️ Excluir</h4><p>Clique na lixeira para remover um período de indisponibilidade. Útil se seus planos mudaram.</p></div>
+    </div>
+  </div>
+
+  <div class="detail" id="tv">
+    <h2>📺 Painel TV</h2>
+    <div class="subtitle">Tela cheia para exibir na recepção da barbearia. Mostra a fila em tempo real.</div>
+    <div class="steps">
+      <div><h4>👥 Fila de Clientes</h4><p>Painel esquerdo (1/3 da tela): lista de clientes com horário, nome e status. Destaque visual para quem está sendo chamado (piscando em vermelho) e em atendimento (verde).</p></div>
+      <div><h4>📡 Comunicação em Tempo Real</h4><p>Usando BroadcastChannel, quando o barbeiro clica em "CHAMAR" na página de Agendamentos, o cliente aparece instantaneamente no topo da fila da TV com efeito de chamada.</p></div>
+      <div><h4>🔔 Notificação Sonora</h4><p>Ao receber uma chamada, a TV emite um bip duplo (tom de 880Hz + 1100Hz) para alertar na recepção.</p></div>
+      <div><h4>📢 Avisos e Promoções</h4><p>O rodapé da TV exibe uma mensagem promocional (ex: "Corte + Barba por R$ 50,00") ou um aviso de compromisso do barbeiro quando ativado.</p></div>
+      <div><h4>🕐 Relógio ao Vivo</h4><p>O horário atual é exibido e atualizado a cada segundo no topo do painel esquerdo.</p></div>
+    </div>
+  </div>
+
+  <div class="detail" id="chat">
+    <h2>🤖 Chat Virtual</h2>
+    <div class="subtitle">Assistente virtual flutuante disponível em todas as páginas.</div>
+    <div class="steps">
+      <div><h4>💬 Como Usar</h4><p>Clique no botão dourado no canto inferior direito para abrir o chat. Digite sua mensagem e pressione Enter ou clique em "Enviar".</p></div>
+      <div><h4>🎯 Comandos Disponíveis</h4><p>O chat entende frases como: "horários disponíveis", "quero agendar", "cortar cabelo" (mostra horários), "preço corte", "quanto custa" (mostra tabela de preços).</p></div>
+      <div><h4>📋 Integração</h4><p>Ao agendar pelo chat (respondendo com um horário), o sistema pode enviar o cliente para a TV via BroadcastChannel, simulando uma chamada.</p></div>
+    </div>
+  </div>
+
+  <div class="detail" id="login">
+    <h2>🔐 Autenticação</h2>
+    <div class="subtitle">Sistema de login seguro para proteger os dados da barbearia.</div>
+    <div class="steps">
+      <div><h4>🔑 Login</h4><p>Tela de login com email e senha. Design escuro com o logo da barbearia. Botão "Acessar" com ícone de tesoura.</p></div>
+      <div><h4>🛡️ Proteção de Rotas</h4><p>Se você não estiver logado, qualquer tentativa de acessar uma página (exceto /tv) redireciona automaticamente para o login.</p></div>
+      <div><h4>💾 Sessão Persistente</h4><p>Uma vez logado, você não precisa digitar a senha novamente ao recarregar a página ou abrir uma nova aba. A sessão é salva automaticamente.</p></div>
+      <div><h4>🚪 Sair</h4><p>Clique em "Sair" no rodapé da sidebar para encerrar a sessão. Você será redirecionado para a tela de login.</p></div>
+    </div>
+  </div>
+
+  <div class="detail" id="tema">
+    <h2>🌓 Modo Claro/Escuro</h2>
+    <div class="subtitle">Personalize a aparência do sistema conforme sua preferência.</div>
+    <div class="steps">
+      <div><h4>🌙 Modo Escuro (Padrão)</h4><p>Fundo escuro (#121212) com detalhes dourados. Ideal para ambientes com pouca luz e para destacar as informações.</p></div>
+      <div><h4>☀️ Modo Claro</h4><p>Fundo claro com cards brancos. Melhor para ambientes iluminados. Todas as cores são ajustadas automaticamente.</p></div>
+      <div><h4>💾 Preferência Salva</h4><p>O sistema lembra sua escolha mesmo depois de fechar o navegador. A preferência é armazenada no navegador (localStorage).</p></div>
+      <div><h4>🔄 Alternar</h4><p>Clique no botão de tema na sidebar (antes do "Sair") para alternar entre claro e escuro. A transição é suave (0.3s).</p></div>
+    </div>
+  </div>
+
+  <div class="detail" id="pwa">
+    <h2>📱 Aplicativo Instalável (PWA)</h2>
+    <div class="subtitle">O sistema pode ser instalado como um aplicativo no seu celular ou computador.</div>
+    <div class="steps">
+      <div><h4>📲 Como Instalar</h4><p><strong>Chrome/Edge (Desktop):</strong> clique no ícone ⊕ na barra de endereço.<br><strong>Chrome (Android):</strong> menu ⋮ > "Adicionar à tela inicial".<br><strong>Safari (iOS):</strong> compartilhar > "Adicionar à tela de início".</p></div>
+      <div><h4>✅ Vantagens</h4><ul><li>Ícone personalizado na tela inicial</li><li>Abre em tela cheia (sem barra de navegação)</li><li>Carregamento mais rápido</li><li>Funciona parcialmente offline (cache básico)</li><li>Parece um aplicativo nativo</li></ul></div>
+    </div>
+  </div>
+
+  <div class="detail" id="csv">
+    <h2>📄 Exportar Relatórios (CSV)</h2>
+    <div class="subtitle">Exporte seus dados financeiros para análise em Excel ou outro software.</div>
+    <div class="steps">
+      <div><h4>📅 Filtrar Período</h4><p>Na página Financeiro, use os campos de data para selecionar o período desejado. Padrão: último mês.</p></div>
+      <div><h4>📥 Baixar CSV</h4><p>Clique em "Exportar CSV". O arquivo é baixado automaticamente com o nome: <code>financeiro_DATA_INICIO_a_DATA_FIM.csv</code>.</p></div>
+      <div><h4>📋 Estrutura do Arquivo</h4><p>Colunas: Descrição, Categoria, Data, Valor, Tipo (Receita/Despesa). Separador: ponto e vírgula (;). Codificação: UTF-8 com BOM (acentos funcionam no Excel). Primeira linha: cabeçalho.</p></div>
+    </div>
+  </div>
+
+  <div class="detail" id="editar-agenda">
+    <h2>✏️ Editar Agendamentos</h2>
+    <div class="subtitle">Corrija ou altere detalhes de um agendamento já criado.</div>
+    <div class="steps">
+      <div><h4>🖱️ Como Editar</h4><p>Na lista de agendamentos, clique no ícone de lápis ao lado do botão CHAMAR (disponível para agendamentos pendentes e confirmados).</p></div>
+      <div><h4>📝 O que Pode Alterar</h4><p>O modal de edição permite modificar: Data, Hora, Serviço e Barbeiro. O nome do cliente aparece como referência no topo do modal.</p></div>
+    </div>
+  </div>
+
+  <div class="detail" id="reset">
+    <h2>🔑 Reset de Senha</h2>
+    <div class="subtitle">Esqueceu sua senha? Recupere o acesso facilmente.</div>
+    <div class="steps">
+      <div><h4>📧 Solicitar Reset</h4><p>Na tela de login, clique em "Esqueci minha senha" abaixo do campo de senha. Digite seu email e aguarde.</p></div>
+      <div><h4>📩 Receber Email</h4><p>Um email será enviado com um link para redefinir sua senha. Verifique sua caixa de entrada (e a pasta de spam).</p></div>
+      <div><h4>🔐 Redefinir</h4><p>Clique no link do email. Você será direcionado para uma página onde poderá criar uma nova senha.</p></div>
+    </div>
+  </div>
+
+  <div class="detail" id="som">
+    <h2>🔔 Notificação Sonora na TV</h2>
+    <div class="subtitle">Alertas sonoros no Painel TV para não perder nenhum cliente.</div>
+    <div class="steps">
+      <div><h4>🎵 Como Funciona</h4><p>Quando o barbeiro clica em "CHAMAR" na página de Agendamentos, o Painel TV emite um som de alerta (bip duplo: 880Hz + 1100Hz).</p></div>
+      <div><h4>🔊 Tecnologia</h4><p>O som é gerado pelo próprio navegador usando a Web Audio API (osciladores). Não precisa de arquivos de áudio externos ou internet.</p></div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  💈 Barbearia do Mineiro — Sistema de Gestão v1.0.0<br>
+  Desenvolvido com React 19 + Vite 6 + Supabase &nbsp;|&nbsp; © 2026
+</footer>
+
+</body>
+</html>
